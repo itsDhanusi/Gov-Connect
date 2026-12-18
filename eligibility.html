@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eligibility Guidance | GovConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="gov-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 3L4 9v2h24V9L16 3z" fill="#0f294a"/>
+          <rect x="7" y="13" width="3" height="10" fill="#0f294a"/>
+          <rect x="14.5" y="13" width="3" height="10" fill="#0f294a"/>
+          <rect x="22" y="13" width="3" height="10" fill="#0f294a"/>
+          <rect x="3" y="25" width="26" height="3" fill="#0f294a"/>
+        </svg>
+      </span>
+      <span>GovConnect</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" data-en="Home" data-ta="முகப்பு">Home</a></li>
+      <li><a href="schemes.html" data-en="Explore Schemes" data-ta="திட்டங்கள்">Explore Schemes</a></li>
+      <li><a href="eligibility.html" class="active" data-en="Eligibility Guide" data-ta="தகுதி வழிகாட்டி">Eligibility Guide</a></li>
+      <li><button id="langToggle" class="lang-btn" type="button">தமிழ்</button></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 style="margin-bottom:1.5rem;color:#0f294a;" data-en="Eligibility Guidance" data-ta="தகுதி வழிகாட்டி">
+      Eligibility Guidance
+    </h1>
+
+    <div class="grid-2">
+      <form class="card" onsubmit="checkEligibility(event)">
+        <div class="form-group">
+          <label for="elAge" data-en="Age" data-ta="வயது">Age</label>
+          <input type="number" id="elAge" value="21" min="1" max="120" required />
+        </div>
+        <div class="form-group">
+          <label for="elGender" data-en="Gender" data-ta="பாலினம்">Gender</label>
+          <select id="elGender">
+            <option value="any" data-en="Any / Prefer not to say" data-ta="எதுவும் இல்லை / குறிப்பிட விரும்பவில்லை">Any / Prefer not to say</option>
+            <option value="female" data-en="Female" data-ta="பெண்">Female</option>
+            <option value="male" data-en="Male" data-ta="ஆண்">Male</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="elState" data-en="State" data-ta="மாநிலம்">State</label>
+          <select id="elState">
+            <option value="Tamil Nadu" data-en="Tamil Nadu" data-ta="தமிழ்நாடு">Tamil Nadu</option>
+            <option value="All India" data-en="Other Indian State" data-ta="பிற இந்திய மாநிலம்">Other Indian State</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="elEducation" data-en="Education Level" data-ta="கல்வித் தகுதி">Education Level</label>
+          <select id="elEducation">
+            <option value="any" data-en="Any" data-ta="எதுவும்">Any</option>
+            <option value="school" data-en="School (Classes 6–12)" data-ta="பள்ளி (6–12 வகுப்பு)">School (Classes 6–12)</option>
+            <option value="ug" data-en="Undergraduate / Diploma / ITI" data-ta="இளங்கலை / டிப்ளமோ / ஐடிஐ">Undergraduate / Diploma / ITI</option>
+            <option value="pg" data-en="Postgraduate / Research" data-ta="முதுகலை / ஆராய்ச்சி">Postgraduate / Research</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="elIncome" data-en="Annual Family Income" data-ta="ஆண்டு குடும்ப வருமானம்">Annual Family Income</label>
+          <select id="elIncome">
+            <option value="any" data-en="Any" data-ta="எதுவும்">Any</option>
+            <option value="low" data-en="Below ₹1.5 Lakh (EWS / Low Income)" data-ta="₹1.5 லட்சத்திற்குக் கீழ் (குறைந்த வருமானம்)">Below ₹1.5 Lakh (EWS / Low Income)</option>
+            <option value="mid" data-en="₹1.5 Lakh – ₹8 Lakh" data-ta="₹1.5 லட்சம் – ₹8 லட்சம்">₹1.5 Lakh – ₹8 Lakh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="elOcc" data-en="Occupation / Profile" data-ta="தொழில் / நிலை">Occupation / Profile</label>
+          <select id="elOcc">
+            <option value="student" data-en="Student" data-ta="மாணவர்">Student</option>
+            <option value="farmer" data-en="Farmer" data-ta="விவசாயி">Farmer</option>
+            <option value="senior" data-en="Senior Citizen" data-ta="மூத்த குடிமகன்">Senior Citizen</option>
+            <option value="self-employed" data-en="Self-employed / Micro Business" data-ta="சுயதொழில் / சிறு வணிகம்">Self-employed / Micro Business</option>
+            <option value="unemployed" data-en="Job Seeker" data-ta="வேலை தேடுபவர்">Job Seeker</option>
+            <option value="general" data-en="General Public" data-ta="பொது மக்கள்">General Public</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="elLand" data-en="Agricultural Land Ownership" data-ta="விவசாய நில உரிமை">Agricultural Land Ownership</label>
+          <select id="elLand">
+            <option value="no" data-en="No" data-ta="இல்லை">No</option>
+            <option value="yes" data-en="Yes (Patta / Chitta available)" data-ta="ஆம் (பட்டா / சிட்டா உள்ளது)">Yes (Patta / Chitta available)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn" style="width:100%;" data-en="Check Matching Schemes" data-ta="பொருந்தும் திட்டங்களைப் பார்க்க">Check Matching Schemes</button>
+      </form>
+
+      <div>
+        <h3 style="margin-bottom:1rem;color:#0f294a;" data-en="Suggested Schemes" data-ta="பரிந்துரைக்கப்படும் திட்டங்கள்">Suggested Schemes</h3>
+        <div id="eligibilityResults" data-has-results="false">
+          <p style="color:#475569;" data-en='Fill the form and click "Check Matching Schemes" to see guidance.' data-ta='படிவத்தை நிரப்பி "பொருந்தும் திட்டங்களைப் பார்க்க" என்பதைக் கிளிக் செய்யவும்.'>
+            Fill the form and click "Check Matching Schemes" to see guidance.
+          </p>
+        </div>
+        <div class="notice">
+          <strong data-en="Guidance Only:" data-ta="வழிகாட்டுதல் மட்டும்:">Guidance Only:</strong>
+          <span data-en="The relevant government department makes the final eligibility determination." data-ta="இறுதி தகுதியை சம்பந்தப்பட்ட அரசுத் துறை உறுதி செய்யும்.">
+            The relevant government department makes the final eligibility determination.
+          </span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="chatPopup" class="chat-popup" aria-live="polite">
+    <div class="chat-popup-header">
+      <span>GovConnect Assistant</span>
+      <div style="display:flex;align-items:center;gap:0.35rem;">
+        <button type="button" id="chatLangEn" class="chat-lang-btn active-lang" onclick="setChatLanguage('en')">EN</button>
+        <button type="button" id="chatLangTa" class="chat-lang-btn" onclick="setChatLanguage('ta')">தமிழ்</button>
+        <button type="button" onclick="toggleChatPopup(false)" aria-label="Close chat">&times;</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg msg-bot" id="chatWelcome">Ask about schemes in Tamil or English (e.g., farmers, scholarship, pension).</div>
+    </div>
+    <div class="chat-input-area">
+      <input id="chatInput" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+      <button type="button" class="btn" style="margin:0;padding:0.65rem 0.9rem;" onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
+
+  <button type="button" class="fab-chat" onclick="toggleChatPopup()">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Assistant</span>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

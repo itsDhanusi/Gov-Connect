@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GovConnect | Smart Government Scheme Discovery Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="gov-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 3L4 9v2h24V9L16 3z" fill="#0f294a"/>
+          <rect x="7" y="13" width="3" height="10" fill="#0f294a"/>
+          <rect x="14.5" y="13" width="3" height="10" fill="#0f294a"/>
+          <rect x="22" y="13" width="3" height="10" fill="#0f294a"/>
+          <rect x="3" y="25" width="26" height="3" fill="#0f294a"/>
+        </svg>
+      </span>
+      <span>GovConnect</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active" data-en="Home" data-ta="முகப்பு">Home</a></li>
+      <li><a href="schemes.html" data-en="Explore Schemes" data-ta="திட்டங்கள்">Explore Schemes</a></li>
+      <li><a href="eligibility.html" data-en="Eligibility Guide" data-ta="தகுதி வழிகாட்டி">Eligibility Guide</a></li>
+      <li><button id="langToggle" class="lang-btn" type="button">தமிழ்</button></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 data-en="Discover Government Schemes Made Simple" data-ta="அரசுத் திட்டங்களை எளிதாகக் கண்டறியுங்கள்">
+        Discover Government Schemes Made Simple
+      </h1>
+      <p data-en="Central and State Government schemes for rural and urban citizens with official source links."
+         data-ta="கிராமப்புற மற்றும் நகர்ப்புற மக்களுக்கான மத்திய மற்றும் மாநில அரசுத் திட்டங்கள்.">
+        Central and State Government schemes for rural and urban citizens with official source links.
+      </p>
+      <form class="search-box" onsubmit="handleHomeSearch(event)">
+        <input id="homeSearchInput" type="text"
+               data-en-placeholder="Search schemes (e.g. PM-KISAN, scholarship)..."
+               data-ta-placeholder="திட்டங்களைத் தேடுங்கள் (எ.கா. PM-KISAN, உதவித்தொகை)..."
+               placeholder="Search schemes (e.g. PM-KISAN, scholarship)..." />
+        <button type="submit">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span data-en="Search" data-ta="தேடு">Search</span>
+        </button>
+      </form>
+    </div>
+
+    <svg class="village-banner" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 140V85l60-35 60 35v55H0zm160 0V95l45-22 45 22v45h-90zm150 0V70h70v70h-70zm480 0V78l55-28 55 28v62H790zm170 0V90h110v50H960z" fill="#ffffff"/>
+      <rect x="0" y="128" width="1200" height="12" fill="#ffffff"/>
+    </svg>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title" data-en="Browse by Category" data-ta="பிரிவு வாரியாகப் பாருங்கள்">Browse by Category</h2>
+    <div class="grid-3">
+      <a href="schemes.html?category=students" class="card cat-card">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        </div>
+        <h3 data-en="Students" data-ta="மாணவர்கள்">Students</h3>
+        <p>Scholarships and higher education support</p>
+      </a>
+
+      <a href="schemes.html?category=farmers" class="card cat-card">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C7 12 4 9 4 5c4 0 8 3 8 7z"/><path d="M12 15c5 0 8-3 8-7-4 0-8 3-8 7z"/></svg>
+        </div>
+        <h3 data-en="Farmers" data-ta="விவசாயிகள்">Farmers</h3>
+        <p>PM-KISAN, crop and irrigation welfare</p>
+      </a>
+
+      <a href="schemes.html?category=women" class="card cat-card">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg>
+        </div>
+        <h3 data-en="Women" data-ta="பெண்கள்">Women</h3>
+        <p>Self-employment and education support</p>
+      </a>
+
+      <a href="schemes.html?category=senior" class="card cat-card">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M5 21v-2a5 5 0 0 1 5-5h2"/><path d="M17 14v7"/></svg>
+        </div>
+        <h3 data-en="Senior Citizens" data-ta="மூத்த குடிமக்கள்">Senior Citizens</h3>
+        <p>Pension and healthcare schemes</p>
+      </a>
+
+      <a href="schemes.html?category=employment" class="card cat-card">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <h3 data-en="Employment" data-ta="வேலைவாய்ப்பு">Employment</h3>
+        <p>Skill training and Mudra loans</p>
+      </a>
+
+      <a href="schemes.html?category=general" class="card cat-card">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        </div>
+        <h3 data-en="General Public" data-ta="பொது மக்கள்">General Public</h3>
+        <p>Housing, healthcare and food security</p>
+      </a>
+    </div>
+  </main>
+
+  <div id="chatPopup" class="chat-popup" aria-live="polite">
+    <div class="chat-popup-header">
+      <span>GovConnect Assistant</span>
+      <div style="display:flex;align-items:center;gap:0.35rem;">
+        <button type="button" id="chatLangEn" class="chat-lang-btn active-lang" onclick="setChatLanguage('en')">EN</button>
+        <button type="button" id="chatLangTa" class="chat-lang-btn" onclick="setChatLanguage('ta')">தமிழ்</button>
+        <button type="button" onclick="toggleChatPopup(false)" aria-label="Close chat">&times;</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg msg-bot">Ask about schemes in Tamil or English (e.g., farmers, scholarship, pension).</div>
+    </div>
+    <div class="chat-input-area">
+      <input id="chatInput" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+      <button type="button" class="btn" style="margin:0;padding:0.65rem 0.9rem;" onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
+
+  <button type="button" class="fab-chat" onclick="toggleChatPopup()">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Assistant</span>
+  </button>
+
+  <footer>
+    GovConnect is an independent information portal. It is not an official government website.
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

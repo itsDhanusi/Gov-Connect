@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot Assistant | GovConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">GovConnect</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-en="Home" data-ta="முகப்பு">Home</a></li>
+      <li><a href="schemes.html" data-en="Explore Schemes" data-ta="திட்டங்கள்">Explore Schemes</a></li>
+      <li><a href="eligibility.html" data-en="Eligibility Guide" data-ta="தகுதி வழிகாட்டி">Eligibility Guide</a></li>
+      <li><a href="chatbot.html" class="active" data-en="Chatbot" data-ta="உதவியாளர்">Chatbot</a></li>
+      <li><button id="langToggle" class="lang-btn">தமிழ்</button></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 style="margin-bottom:1rem;">GovConnect Assistant</h1>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;">
+      <button class="btn btn-outline" onclick="sendChatMessage('scholarship')">🎓 Scholarships</button>
+      <button class="btn btn-outline" onclick="sendChatMessage('farmers')">🌾 Farmers Schemes</button>
+      <button class="btn btn-outline" onclick="sendChatMessage('women')">👩 Women Schemes</button>
+      <button class="btn btn-outline" onclick="sendChatMessage('pension')">👴 Senior Pension</button>
+    </div>
+
+    <div class="chat-window">
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg msg-bot">
+          Vanakkam! Ask me about Central & State Government schemes in Tamil or English (e.g., <i>farmers</i>, <i>scholarship</i>, <i>pension</i>).
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input id="chatInput" type="text" placeholder="Ask in Tamil or English..."
+               onkeydown="if(event.key==='Enter') sendChatMessage()" />
+        <button class="btn" style="margin:0;" onclick="sendChatMessage()">Send</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

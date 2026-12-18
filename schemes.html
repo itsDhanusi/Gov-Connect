@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Schemes | GovConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="gov-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 3L4 9v2h24V9L16 3z" fill="#0f294a"/>
+          <rect x="7" y="13" width="3" height="10" fill="#0f294a"/>
+          <rect x="14.5" y="13" width="3" height="10" fill="#0f294a"/>
+          <rect x="22" y="13" width="3" height="10" fill="#0f294a"/>
+          <rect x="3" y="25" width="26" height="3" fill="#0f294a"/>
+        </svg>
+      </span>
+      <span>GovConnect</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" data-en="Home" data-ta="முகப்பு">Home</a></li>
+      <li><a href="schemes.html" class="active" data-en="Explore Schemes" data-ta="திட்டங்கள்">Explore Schemes</a></li>
+      <li><a href="eligibility.html" data-en="Eligibility Guide" data-ta="தகுதி வழிகாட்டி">Eligibility Guide</a></li>
+      <li><button id="langToggle" class="lang-btn" type="button">தமிழ்</button></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 style="margin-bottom:1.2rem;color:#0f294a;" data-en="Explore Government Schemes" data-ta="அரசுத் திட்டங்களைத் தேடுங்கள்">
+      Explore Government Schemes
+    </h1>
+
+    <div class="filters">
+      <input id="searchInput" type="text" placeholder="Search scheme..." oninput="renderSchemes()" style="flex:1;min-width:220px;" />
+      <select id="categoryFilter" onchange="renderSchemes()">
+        <option value="all">All Categories</option>
+        <option value="students">Students</option>
+        <option value="farmers">Farmers</option>
+        <option value="women">Women</option>
+        <option value="senior">Senior Citizens</option>
+        <option value="employment">Employment</option>
+        <option value="general">General Public</option>
+      </select>
+      <select id="levelFilter" onchange="renderSchemes()">
+        <option value="all">Central & State</option>
+        <option value="Central">Central Government</option>
+        <option value="State">State Government</option>
+      </select>
+    </div>
+
+    <div id="schemesGrid" class="grid-3"></div>
+  </main>
+
+  <div id="chatPopup" class="chat-popup" aria-live="polite">
+    <div class="chat-popup-header">
+      <span>GovConnect Assistant</span>
+      <div style="display:flex;align-items:center;gap:0.35rem;">
+        <button type="button" id="chatLangEn" class="chat-lang-btn active-lang" onclick="setChatLanguage('en')">EN</button>
+        <button type="button" id="chatLangTa" class="chat-lang-btn" onclick="setChatLanguage('ta')">தமிழ்</button>
+        <button type="button" onclick="toggleChatPopup(false)" aria-label="Close chat">&times;</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg msg-bot">Ask about schemes in Tamil or English (e.g., farmers, scholarship, pension).</div>
+    </div>
+    <div class="chat-input-area">
+      <input id="chatInput" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+      <button type="button" class="btn" style="margin:0;padding:0.65rem 0.9rem;" onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
+
+  <button type="button" class="fab-chat" onclick="toggleChatPopup()">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Assistant</span>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
